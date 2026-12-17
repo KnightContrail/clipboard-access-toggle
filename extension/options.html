@@ -60,7 +60,13 @@
 
     <h2>Activity</h2>
     <p class="sub">When each trusted site last read your clipboard. Only the time and count are kept, never what was copied. Nothing is recorded in private windows, and it all stays on this computer.</p>
+    <details id="activityBox">
+      <summary>Sites (<span id="activityCount">0</span>)</summary>
+      <div class="search" id="activityFilterWrap"><span class="sym i-find"></span><input type="search" id="activityFilter" placeholder="Search Activity" aria-label="Search activity"></div>
+      <div id="activityList" class="scroll tall"></div>
+    </details>
     <div class="buttons start">
+      <button id="exportActivity"><span class="sym i-export"></span>Export</button>
       <button id="clearActivity"><span class="sym i-clear"></span>Clear Activity</button>
     </div>
 

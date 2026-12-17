@@ -8,7 +8,7 @@ Web remote tools (Datto Web Remote, Guacamole, web RDP gateways and similar) nee
 
 - **Per-site trust:** trust or remove the current site with one switch in the toolbar popup.
 - **Wildcards:** `*.example.com` covers a domain and all of its subdomains.
-- **Activity:** see when each trusted site last read your clipboard (time and count only, never what was copied).
+- **Activity:** see when each site last read your clipboard and how often (time and count only, never what was copied), and export it as a CSV file.
 - **Import and export:** move your trusted-site list between computers or share it with your team.
 - **Searchable lists** in the popup and on the settings page, built for long lists.
 - **Safeguards:** a risk warning before you trust your first site, and a confirmation before any site is trusted.

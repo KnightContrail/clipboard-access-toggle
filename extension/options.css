@@ -10,3 +10,6 @@ body { width: auto; max-width: 640px; padding: 16px 12px 72px; }
 .dialog { max-width: 520px; }
 .toast { left: 12px; right: auto; max-width: 520px; }
 ul.preview { max-height: 160px; overflow-y: auto; border: 1px solid var(--line); border-radius: 4px; padding: 4px 8px 4px 24px; font-size: 12px; }
+#activityBox .search { margin: 8px 0 6px; }
+.scroll.tall { max-height: 320px; }
+.when { white-space: nowrap; text-align: right; flex: none; }

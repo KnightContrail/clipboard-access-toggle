@@ -31,6 +31,8 @@ async function render() {
   enabledEl.checked = !st.paused;
   $("count").textContent = plural(entries.length, "site");
 
+  renderActivity(st, entries);
+
   Sites.renderList($("list"), entries, {
     filter: filterEl.value,
     activity: st.activity,
@@ -42,6 +44,81 @@ async function render() {
     }
   });
 }
+
+// Activity list: one row per site that has read the clipboard, newest first.
+function activityRows(st, entries) {
+  return Object.entries(st.activity)
+    .map(([host, a]) => ({ host, last: a.last || 0, count: a.count || 0, trusted: !!Sites.matchFor(host, entries) }))
+    .sort((x, y) => y.last - x.last);
+}
+
+function renderActivity(st, entries) {
+  const rows = activityRows(st, entries);
+  $("activityCount").textContent = rows.length;
+  $("activityFilterWrap").hidden = rows.length <= 5;
+  $("exportActivity").disabled = !rows.length;
+  $("clearActivity").disabled = !rows.length;
+  const f = $("activityFilter").value.trim().toLowerCase();
+  const shown = f ? rows.filter(r => r.host.includes(f)) : rows;
+  const box = $("activityList");
+  box.textContent = "";
+  if (!shown.length) {
+    const p = document.createElement("p");
+    p.className = "sub empty";
+    p.textContent = rows.length ? "No sites match your search" : "No clipboard reads yet";
+    box.appendChild(p);
+    return;
+  }
+  const ul = document.createElement("ul");
+  ul.className = "sites";
+  for (const r of shown) {
+    const li = document.createElement("li");
+    const info = document.createElement("div");
+    info.className = "info";
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = r.host;
+    info.appendChild(name);
+    if (!r.trusted) {
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = "No longer trusted";
+      info.appendChild(tag);
+    }
+    const sub = document.createElement("div");
+    sub.className = "sub";
+    sub.textContent = `${r.count} read${r.count === 1 ? "" : "s"}`;
+    info.appendChild(sub);
+    const when = document.createElement("span");
+    when.className = "sub when";
+    when.textContent = Sites.ago(r.last);
+    when.title = Sites.dateTime(r.last);
+    li.append(info, when);
+    ul.appendChild(li);
+  }
+  box.appendChild(ul);
+}
+
+// Export activity as a CSV file that opens in Excel or any spreadsheet app.
+$("exportActivity").addEventListener("click", async () => {
+  const st = await Sites.get();
+  const rows = activityRows(st, Sites.effective(st));
+  if (!rows.length) return;
+  const esc = v => /[",\r\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
+  const lines = [["Site", "Last read", "Reads", "Trusted now"].join(",")]
+    .concat(rows.map(r => [r.host, Sites.dateTime(r.last), r.count, r.trusted ? "Yes" : "No"].map(esc).join(",")));
+  const url = URL.createObjectURL(new Blob([lines.join("\r\n") + "\r\n"], { type: "text/csv" }));
+  const d = new Date();
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `clipboard-activity-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}-${d.getFullYear()}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+  Toast.show(`Exported activity for ${plural(rows.length, "site")}`);
+});
+$("activityFilter").addEventListener("input", render);
 
 // Trusting lets sites read the clipboard right away, so it's confirmed first.
 async function confirmTrust(patterns, skipped) {

@@ -98,6 +98,13 @@ const Sites = {
     return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}/${d.getFullYear()}`;
   },
 
+  // Full local date and time, American format: 12/16/2026 8:38 PM
+  dateTime(ts) {
+    const d = new Date(ts);
+    const h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0");
+    return `${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}/${d.getFullYear()} ${h % 12 || 12}:${m} ${h < 12 ? "AM" : "PM"}`;
+  },
+
   activityText({ last, count }) {
     return last ? `Last read ${Sites.ago(last)} · ${count} read${count === 1 ? "" : "s"}` : "Not read yet";
   },
