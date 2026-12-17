@@ -3,7 +3,7 @@
     "ExtensionSettings": {
       "clipboard-access-toggle@knightcontrail.github.io": {
         "installation_mode": "force_installed",
-        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/YOUR-ADDON-SLUG/latest.xpi"
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/clipboard-access-toggle/latest.xpi"
       }
     },
     "3rdparty": {

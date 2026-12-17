@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Group Policy / Intune template for the Clipboard Access Toggle Firefox add-on.
+  Requires Mozilla's Firefox policy templates (mozilla.admx) to be installed first:
+  https://github.com/mozilla/policy-templates/releases
+  Settings are written to Software\Policies\Mozilla\Firefox\3rdparty\Extensions\<add-on ID>,
+  which Firefox passes to the add-on through browser.storage.managed.
+-->
+<policyDefinitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <policyNamespaces>
+    <target prefix="ClipboardAccessToggle" namespace="Mozilla.Policies.ClipboardAccessToggle" />
+    <using prefix="Mozilla" namespace="Mozilla.Policies" />
+  </policyNamespaces>
+  <resources minRequiredRevision="1.0" />
+  <supportedOn>
+    <definitions>
+      <definition name="SUPPORTED_FF140" displayName="$(string.SUPPORTED_FF140)" />
+    </definitions>
+  </supportedOn>
+  <categories>
+    <category name="Cat_ClipboardAccessToggle" displayName="$(string.Cat_ClipboardAccessToggle)">
+      <parentCategory ref="Mozilla:Cat_Mozilla" />
+    </category>
+  </categories>
+  <policies>
+    <policy name="TrustedSites" class="Both" displayName="$(string.TrustedSites)" explainText="$(string.TrustedSites_Explain)" presentation="$(presentation.TrustedSites)" key="Software\Policies\Mozilla\Firefox\3rdparty\Extensions\clipboard-access-toggle@knightcontrail.github.io">
+      <parentCategory ref="Cat_ClipboardAccessToggle" />
+      <supportedOn ref="SUPPORTED_FF140" />
+      <elements>
+        <list id="TrustedSitesList" key="Software\Policies\Mozilla\Firefox\3rdparty\Extensions\clipboard-access-toggle@knightcontrail.github.io\trustedSites" valuePrefix="" />
+      </elements>
+    </policy>
+    <policy name="AllowUserSites" class="Both" displayName="$(string.AllowUserSites)" explainText="$(string.AllowUserSites_Explain)" key="Software\Policies\Mozilla\Firefox\3rdparty\Extensions\clipboard-access-toggle@knightcontrail.github.io" valueName="allowUserSites">
+      <parentCategory ref="Cat_ClipboardAccessToggle" />
+      <supportedOn ref="SUPPORTED_FF140" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+    <policy name="AllowPause" class="Both" displayName="$(string.AllowPause)" explainText="$(string.AllowPause_Explain)" key="Software\Policies\Mozilla\Firefox\3rdparty\Extensions\clipboard-access-toggle@knightcontrail.github.io" valueName="allowPause">
+      <parentCategory ref="Cat_ClipboardAccessToggle" />
+      <supportedOn ref="SUPPORTED_FF140" />
+      <enabledValue><decimal value="1" /></enabledValue>
+      <disabledValue><decimal value="0" /></disabledValue>
+    </policy>
+  </policies>
+</policyDefinitions>

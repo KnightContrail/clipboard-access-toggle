@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<policyDefinitionResources xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <displayName>Clipboard Access Toggle</displayName>
+  <description>Settings for the Clipboard Access Toggle Firefox add-on.</description>
+  <resources>
+    <stringTable>
+      <string id="SUPPORTED_FF140">Firefox 140 or later, with Clipboard Access Toggle installed</string>
+      <string id="Cat_ClipboardAccessToggle">Clipboard Access Toggle</string>
+
+      <string id="TrustedSites">Trusted sites</string>
+      <string id="TrustedSites_Explain">Sites that can read the clipboard without Firefox's paste prompt, such as your remote desktop tools.
+
+Enter one site per line, for example:
+  remote.example.com
+  *.example.com
+
+*.example.com trusts example.com and every site under it.
+
+These sites are shown as "Managed" in the add-on and users can't remove them.
+
+If disabled or not configured, no sites are trusted by policy.</string>
+
+      <string id="AllowUserSites">Let users trust their own sites</string>
+      <string id="AllowUserSites_Explain">Controls whether users can trust or import their own sites in addition to the trusted sites set by policy.
+
+If enabled or not configured, users can trust their own sites.
+
+If disabled, only the trusted sites set by policy can read the clipboard, and the add-on hides its controls for adding and importing sites.</string>
+
+      <string id="AllowPause">Let users pause clipboard access</string>
+      <string id="AllowPause_Explain">Controls whether users can pause clipboard access for all trusted sites.
+
+If enabled or not configured, users can pause and resume access.
+
+If disabled, the add-on hides its pause controls, so trusted sites can always read the clipboard.</string>
+    </stringTable>
+    <presentationTable>
+      <presentation id="TrustedSites">
+        <listBox refId="TrustedSitesList">Sites (one per line)</listBox>
+      </presentation>
+    </presentationTable>
+  </resources>
+</policyDefinitionResources>

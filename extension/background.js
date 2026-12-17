@@ -21,14 +21,29 @@ async function refreshAll() {
   for (const tab of await browser.tabs.query({})) refreshBadge(tab);
 }
 
-// Enterprise policy (policies.json → 3rdparty → Extensions → <this add-on's ID>).
+// Enterprise policy (policies.json, Group Policy/Intune, registry or macOS profile:
+// 3rdparty → Extensions → <this add-on's ID>).
+// Registry and ADMX deliver true/false as 1/0 and lists as arrays of numbered values,
+// so values are normalized here.
+function policyBool(v, fallback) {
+  if (v === undefined || v === null || v === "") return fallback;
+  if (typeof v === "string") return !/^(false|0|no|off)$/i.test(v.trim());
+  return !!v;
+}
+function policyList(v) {
+  if (Array.isArray(v)) return v;
+  if (v && typeof v === "object") return Object.values(v);        // {"1": "...", "2": "..."}
+  if (typeof v === "string") return v.split(/[\s,;]+/);           // "a.com, *.b.com"
+  return [];
+}
+
 async function loadPolicy() {
   let m = {};
   try { m = (await browser.storage.managed.get()) || {}; } catch { m = {}; }
   const policy = {
-    trustedSites: [...new Set((Array.isArray(m.trustedSites) ? m.trustedSites : []).map(Sites.parsePattern).filter(Boolean))],
-    allowUserSites: m.allowUserSites !== false,
-    allowPause: m.allowPause !== false,
+    trustedSites: [...new Set(policyList(m.trustedSites).map(Sites.parsePattern).filter(Boolean))],
+    allowUserSites: policyBool(m.allowUserSites, true),
+    allowPause: policyBool(m.allowPause, true),
     managed: Object.keys(m).length > 0
   };
   await browser.storage.local.set({ policy });

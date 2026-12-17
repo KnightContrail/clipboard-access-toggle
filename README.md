@@ -38,34 +38,19 @@ Web remote tools (Datto Web Remote, Guacamole, web RDP gateways and similar) nee
 - **From Firefox Add-ons:** *(link coming once published)*
 - **For testing:** go to `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → pick `extension/manifest.json`. A temporary add-on is removed when Firefox restarts.
 
-## Deploying to many machines (IT and MSPs)
+## Enterprise deployment (IT and MSPs)
 
-[`examples/policies.json`](examples/policies.json) force-installs the add-on and pre-trusts sites:
+Install the add-on on every machine, pre-trust your remote tools' sites, and lock what users can change. Policy sites show as **Managed** and users can't remove them.
 
-```json
-"3rdparty": {
-  "Extensions": {
-    "clipboard-access-toggle@knightcontrail.github.io": {
-      "trustedSites": ["*.yourdomain.com", "remote.example.com"],
-      "allowUserSites": true,
-      "allowPause": true
-    }
-  }
-}
-```
+| Method | Files |
+|---|---|
+| Group Policy and Intune | [`policies/windows/`](policies/windows) (ADMX and ADML templates) |
+| Datto RMM or other PowerShell tools | [`deploy/datto/Deploy-ClipboardAccessToggle.ps1`](deploy/datto/Deploy-ClipboardAccessToggle.ps1) |
+| Registry | [`examples/clipboard-access-toggle.reg`](examples/clipboard-access-toggle.reg) |
+| policies.json (Windows, macOS, Linux) | [`examples/policies.json`](examples/policies.json) |
+| macOS configuration profiles | [`examples/clipboard-access-toggle.plist`](examples/clipboard-access-toggle.plist) |
 
-| Setting | Default | What it does |
-|---|---|---|
-| `trustedSites` | none | Always trusted, shown as **Managed**, can't be removed by users. Wildcards work. |
-| `allowUserSites` | `true` | `false` = users can only use managed sites. |
-| `allowPause` | `true` | `false` = hides pausing. |
-
-Where `policies.json` goes:
-- **Windows:** `C:\Program Files\Mozilla Firefox\distribution\policies.json`
-- **macOS:** `/Applications/Firefox.app/Contents/Resources/distribution/policies.json`
-- **Linux:** `/etc/firefox/policies/policies.json`
-
-Restart Firefox afterward, and check `about:policies` to confirm it loaded.
+The settings are `trustedSites` (a list of sites, wildcards allowed), `allowUserSites` (true/false) and `allowPause` (true/false). See **[docs/enterprise-deployment.md](docs/enterprise-deployment.md)** for step-by-step instructions for each method.
 
 ## Build
 

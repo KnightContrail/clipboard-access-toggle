@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Clipboard Access Toggle: example keys for a Firefox configuration profile on macOS
+  (preference domain org.mozilla.firefox). Merge these into your existing Firefox profile.
+-->
+<plist version="1.0">
+<dict>
+  <key>EnterprisePoliciesEnabled</key>
+  <true/>
+  <key>ExtensionSettings</key>
+  <dict>
+    <key>clipboard-access-toggle@knightcontrail.github.io</key>
+    <dict>
+      <key>installation_mode</key>
+      <string>force_installed</string>
+      <key>install_url</key>
+      <string>https://addons.mozilla.org/firefox/downloads/latest/clipboard-access-toggle/latest.xpi</string>
+    </dict>
+  </dict>
+  <key>3rdparty</key>
+  <dict>
+    <key>Extensions</key>
+    <dict>
+      <key>clipboard-access-toggle@knightcontrail.github.io</key>
+      <dict>
+        <key>trustedSites</key>
+        <array>
+          <string>*.yourdomain.com</string>
+          <string>remote.example.com</string>
+        </array>
+        <key>allowUserSites</key>
+        <true/>
+        <key>allowPause</key>
+        <true/>
+      </dict>
+    </dict>
+  </dict>
+</dict>
+</plist>
