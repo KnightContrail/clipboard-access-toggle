@@ -85,4 +85,4 @@ A site you trust can silently read whatever you copy, including passwords and on
 
 [GNU Affero General Public License v3.0](LICENSE)
 
-The icon is based on the Tango Desktop Project "edit-paste" icon (public domain).
+The icon is from the [elementary OS icons project](https://github.com/elementary/icons), licensed under the [GNU General Public License v3.0](https://github.com/elementary/icons/blob/master/COPYING). The icon files keep that license. The rest of this project is AGPL-3.0, and section 13 of both licenses allows combining the two.

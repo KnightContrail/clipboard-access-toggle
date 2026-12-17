@@ -74,7 +74,7 @@ How to test (no remote desktop account needed):
 ## Before you upload
 
 1. **Change the add-on ID.** In manifest.json, replace clipboard-access-toggle@example.local with an ID of your own, such as clipboard-access-toggle@yourdomain.com. It can never change after the first upload.
-2. **Confirm the icon license.** The icon looks like the Tango "edit-paste" icon, which is public domain. Confirm that matches where you got it.
+2. **Icon license:** the icon is from the elementary OS icons project (https://github.com/elementary/icons), under GPL-3.0. That works with this project's AGPL-3.0 license, and the README credits it.
 3. **Test it in Firefox** at about:debugging#/runtime/this-firefox → **Load Temporary Add-on…** → pick manifest.json. Check these:
    - Trust your remote desktop site, reload it, and paste.
    - Open the settings page from about:addons → Clipboard Access Toggle → Options.
