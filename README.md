@@ -45,7 +45,7 @@ Web remote tools (Datto Web Remote, Guacamole, web RDP gateways and similar) nee
 ```json
 "3rdparty": {
   "Extensions": {
-    "clipboard-access-toggle@yourdomain.com": {
+    "clipboard-access-toggle@knightcontrail.github.io": {
       "trustedSites": ["*.yourdomain.com", "remote.example.com"],
       "allowUserSites": true,
       "allowPause": true
@@ -77,7 +77,7 @@ npx web-ext run -s extension           # launch Firefox with it loaded
 npx web-ext build -s extension -a dist # make the zip to upload
 ```
 
-Before your first upload to addons.mozilla.org, set your own add-on ID in `extension/manifest.json` (`browser_specific_settings.gecko.id`). It can't change after that, and it must match the ID in any `policies.json`.
+The add-on ID is `clipboard-access-toggle@knightcontrail.github.io`. It must never change, and any `policies.json` must use the same ID. If you fork this project to publish your own version, give it a different ID.
 
 ## Be careful
 
