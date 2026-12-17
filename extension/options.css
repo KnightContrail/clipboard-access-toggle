@@ -1,0 +1,16 @@
+body { width: auto; max-width: 640px; padding: 16px; }
+h2 { font-size: 15px; margin: 20px 0 4px; }
+.addrow { display: flex; gap: 8px; align-items: center; }
+.addrow input { margin: 8px 0; }
+.addrow button { flex: none; }
+.toolbar { display: flex; gap: 10px; align-items: center; }
+.toolbar span { flex: none; }
+#list { max-height: 360px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; padding: 0 8px; }
+ul.sites li:first-child { border-top: none; }
+.error { color: #b91c1c; font-size: 12px; margin: 0; }
+.dialog { max-width: 480px; }
+.perms { padding-left: 18px; margin: 6px 0; }
+.perms li { margin: 4px 0; }
+.buttons.left { flex-wrap: wrap; }
+.note { background: #eef2ff; border: 1px solid #c7d2fe; color: #312e81; padding: 8px 10px; border-radius: 4px; }
+ul.preview { max-height: 160px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; padding: 4px 8px 4px 24px; font-size: 12px; }

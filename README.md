@@ -1,2 +1,88 @@
-# clipboard-access-toggle
-Firefox Add-on that lets you paste into web remote desktops in Firefox without the paste prompt
+# Clipboard Access Toggle
+
+A Firefox add-on that lets **only the sites you trust**, such as a web remote desktop, read your clipboard without Firefox's paste prompt. Every other site keeps Firefox's normal protection.
+
+Web remote tools (Datto Web Remote, Guacamole, web RDP gateways and similar) need clipboard access so you can paste into the remote machine. Firefox asks you to confirm every read. The common workaround, turning on `dom.events.testing.asyncClipboard` in `about:config`, removes that check for **every** website. This add-on does it per site instead.
+
+## Features
+
+- **Per-site trust:** trust or remove the current site with one switch in the toolbar popup.
+- **Wildcards:** `*.example.com` covers a domain and all of its subdomains.
+- **Activity:** see when each trusted site last read your clipboard (time and count only, never what was copied).
+- **Import and export:** move your trusted-site list between computers or share it with your team.
+- **Searchable lists** in the popup and on the settings page, built for long lists.
+- **Safeguards:** a risk warning before you trust your first site, and a Yes/No check before any site is trusted.
+- **Pause all sites:** turn everything off at once without losing your list.
+- **"ON" badge** on the toolbar icon when the current site has access.
+- **Enterprise policy support:** IT can pre-trust sites and lock settings with `policies.json` (see below).
+
+## Privacy
+
+- No data is collected, and the manifest declares `data_collection_permissions: none`.
+- No servers, analytics or network requests.
+- The trusted-site list, settings and activity are stored only in Firefox on your computer. Nothing is recorded from private windows.
+- Clipboard text goes straight from Firefox to the trusted page that asked for it. The add-on never stores, logs or sends it.
+
+## Permissions
+
+| Permission | Why |
+|---|---|
+| Access your data for all websites (`<all_urls>`) | Be ready on any site you might trust, and see which site you're on for the popup and badge. Does nothing on sites you haven't trusted. |
+| Get data from the clipboard (`clipboardRead`) | Let trusted sites read what you copy. This is the add-on's only job. |
+| Storage (`storage`) | Save your trusted-site list and settings on your computer. |
+
+## Install
+
+- **From Firefox Add-ons:** *(link coming once published)*
+- **For testing:** go to `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on…** → pick `extension/manifest.json`. A temporary add-on is removed when Firefox restarts.
+
+## Deploying to many machines (IT and MSPs)
+
+[`examples/policies.json`](examples/policies.json) force-installs the add-on and pre-trusts sites:
+
+```json
+"3rdparty": {
+  "Extensions": {
+    "clipboard-access-toggle@yourdomain.com": {
+      "trustedSites": ["*.yourdomain.com", "remote.example.com"],
+      "allowUserSites": true,
+      "allowPause": true
+    }
+  }
+}
+```
+
+| Setting | Default | What it does |
+|---|---|---|
+| `trustedSites` | none | Always trusted, shown as **Managed**, can't be removed by users. Wildcards work. |
+| `allowUserSites` | `true` | `false` = users can only use managed sites. |
+| `allowPause` | `true` | `false` = hides "Pause all sites". |
+
+Where `policies.json` goes:
+- **Windows:** `C:\Program Files\Mozilla Firefox\distribution\policies.json`
+- **macOS:** `/Applications/Firefox.app/Contents/Resources/distribution/policies.json`
+- **Linux:** `/etc/firefox/policies/policies.json`
+
+Restart Firefox afterward, and check `about:policies` to confirm it loaded. Full details are in [docs/amo-listing-and-publishing.md](docs/amo-listing-and-publishing.md).
+
+## Build
+
+There are no dependencies and no build step. The `extension/` folder is the add-on.
+
+```sh
+npx web-ext lint -s extension          # Mozilla's validator
+npx web-ext run -s extension           # launch Firefox with it loaded
+npx web-ext build -s extension -a dist # make the zip to upload
+```
+
+Before your first upload to addons.mozilla.org, set your own add-on ID in `extension/manifest.json` (`browser_specific_settings.gecko.id`). It can't change after that, and it must match the ID in any `policies.json`.
+
+## Be careful
+
+A site you trust can silently read whatever you copy, including passwords and one-time codes, while it's open. Only trust sites you control or fully trust.
+
+## License
+
+[GNU Affero General Public License v3.0](LICENSE)
+
+The icon is based on the Tango Desktop Project "edit-paste" icon (public domain).

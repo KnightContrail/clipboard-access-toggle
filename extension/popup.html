@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/icon-32.png" alt="" width="24" height="24">
+    <strong>Clipboard Access</strong>
+  </header>
+
+  <main id="mainView">
+    <div class="row">
+      <span>Trust this site<br><span id="host" class="sub break"></span></span>
+      <label class="switch"><input type="checkbox" id="site"><span class="slider"></span></label>
+    </div>
+    <p id="status" class="sub"></p>
+    <p id="activity" class="sub"></p>
+
+    <details id="trusted">
+      <summary>Trusted sites (<span id="count">0</span>)</summary>
+      <input type="search" id="filter" placeholder="Search trusted sites">
+      <div id="list" class="scroll"></div>
+    </details>
+
+    <div class="row footer" id="pauseRow">
+      <span>Pause all sites</span>
+      <label class="switch"><input type="checkbox" id="paused"><span class="slider pause"></span></label>
+    </div>
+    <a href="#" id="openSettings" class="link">Settings, import and export</a>
+  </main>
+
+  <section id="siteDialog" class="dialog" hidden>
+    <div id="risk">
+      <h3 class="warn">Before you trust a site</h3>
+      <p>Trusted sites can <b>read whatever is on your clipboard</b> whenever they ask, without Firefox showing its paste prompt.</p>
+      <ul>
+        <li>Your clipboard often holds passwords, one-time codes, personal details and work data.</li>
+        <li>A trusted site can read it silently, any time it is open, and send it anywhere.</li>
+        <li>If a trusted site is hacked or shows untrusted content, that content may be able to read it too.</li>
+      </ul>
+      <p><b>Privacy:</b> this extension itself collects nothing and sends nothing. Your settings stay in Firefox on this computer.</p>
+    </div>
+
+    <h3>Trust this site?</h3>
+    <div id="scope">
+      <label class="choice"><input type="radio" name="scope" value="host" checked> Only <b id="scopeHost" class="break"></b></label>
+      <label class="choice" id="scopeWildRow"><input type="radio" name="scope" value="wild"> <b id="scopeWild" class="break"></b><br><span class="sub">This site and every other site under it</span></label>
+    </div>
+    <p class="sub">Only trust sites you control or fully trust, such as your remote desktop. You can remove it at any time.</p>
+    <div class="buttons">
+      <button id="siteNo">No</button>
+      <button id="siteYes" class="primary">Yes, trust it</button>
+    </div>
+  </section>
+
+  <script src="sites.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

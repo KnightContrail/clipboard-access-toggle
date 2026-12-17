@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="popup.css">
+<link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main id="mainView">
+    <header>
+      <img src="icons/icon-32.png" alt="" width="24" height="24">
+      <strong>Clipboard Access settings</strong>
+    </header>
+
+    <p id="policyNote" class="note" hidden></p>
+
+    <h2>Trusted sites</h2>
+    <p class="sub">These sites can read your clipboard without Firefox's paste prompt. Use <b>*.example.com</b> to trust a domain and all its subdomains. Reload a site's page after changing it here.</p>
+
+    <form id="addForm" class="addrow">
+      <input type="text" id="addInput" placeholder="remote.example.com or *.example.com" autocomplete="off">
+      <button type="submit" class="primary">Add</button>
+    </form>
+    <p id="addError" class="error" hidden></p>
+
+    <div class="toolbar">
+      <input type="search" id="filter" placeholder="Search trusted sites">
+      <span id="count" class="sub"></span>
+    </div>
+    <div id="list"></div>
+    <div class="buttons left">
+      <button id="importBtn">Import list…</button>
+      <button id="exportBtn">Export list</button>
+      <button id="removeAll">Remove all my sites</button>
+      <input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
+    </div>
+    <p id="importError" class="error" hidden></p>
+
+    <h2>Activity</h2>
+    <p class="sub">Shows when each trusted site last read your clipboard. Only the time and count are kept, never what was copied. Nothing is recorded in private windows, and it all stays on this computer.</p>
+    <div class="buttons left">
+      <button id="clearActivity">Clear activity</button>
+    </div>
+
+    <section id="pauseSection">
+      <h2>Pause</h2>
+      <div class="row">
+        <span>Pause all sites<br><span class="sub">No site can read the clipboard while paused. Your list is kept.</span></span>
+        <label class="switch"><input type="checkbox" id="paused"><span class="slider pause"></span></label>
+      </div>
+    </section>
+
+    <h2>Privacy and permissions</h2>
+    <p>This add-on <b>collects no data and sends nothing anywhere</b>. It has no servers and makes no network requests. Your trusted-site list and activity stay in Firefox on this computer, and your clipboard goes straight from Firefox to the trusted page that asked for it.</p>
+    <p class="sub">Firefox describes permissions in broad terms. Here's what each one is used for:</p>
+    <ul class="perms">
+      <li><b>Access your data for all websites:</b> lets the add-on be ready on any site you might trust, and see which site you're on for the popup and the "ON" badge. On sites you haven't trusted, it does nothing.</li>
+      <li><b>Get data from the clipboard:</b> lets trusted sites read what you copy. That's the add-on's only job.</li>
+    </ul>
+  </main>
+
+  <section id="siteDialog" class="dialog" hidden>
+    <div id="risk">
+      <h3 class="warn">Before you trust a site</h3>
+      <p>Trusted sites can <b>read whatever is on your clipboard</b> whenever they ask, without Firefox showing its paste prompt.</p>
+      <ul>
+        <li>Your clipboard often holds passwords, one-time codes, personal details and work data.</li>
+        <li>A trusted site can read it silently, any time it is open, and send it anywhere.</li>
+        <li>If a trusted site is hacked or shows untrusted content, that content may be able to read it too.</li>
+      </ul>
+      <p><b>Privacy:</b> this extension itself collects nothing and sends nothing. Your settings stay in Firefox on this computer.</p>
+    </div>
+
+    <h3 id="dlgTitle">Trust this site?</h3>
+    <p id="dlgText"></p>
+    <ul id="dlgList" class="preview" hidden></ul>
+    <p class="sub">Only trust sites you control or fully trust. You can remove them at any time.</p>
+    <div class="buttons">
+      <button id="siteNo">No</button>
+      <button id="siteYes" class="primary">Yes, trust</button>
+    </div>
+  </section>
+
+  <section id="clearDialog" class="dialog" hidden>
+    <h3>Remove all your trusted sites?</h3>
+    <p>This removes <b id="clearCount"></b> sites you added. They will get Firefox's normal paste prompt again. Sites set by your organization stay.</p>
+    <div class="buttons">
+      <button id="clearNo">No</button>
+      <button id="clearYes" class="primary">Yes, remove all</button>
+    </div>
+  </section>
+
+  <script src="sites.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

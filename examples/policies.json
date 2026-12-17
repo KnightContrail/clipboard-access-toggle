@@ -1,0 +1,22 @@
+{
+  "policies": {
+    "ExtensionSettings": {
+      "clipboard-access-toggle@yourdomain.com": {
+        "installation_mode": "force_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/YOUR-ADDON-SLUG/latest.xpi"
+      }
+    },
+    "3rdparty": {
+      "Extensions": {
+        "clipboard-access-toggle@yourdomain.com": {
+          "trustedSites": [
+            "*.yourdomain.com",
+            "remote.example.com"
+          ],
+          "allowUserSites": true,
+          "allowPause": true
+        }
+      }
+    }
+  }
+}
