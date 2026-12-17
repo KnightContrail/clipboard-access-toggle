@@ -11,8 +11,9 @@ Web remote tools (Datto Web Remote, Guacamole, web RDP gateways and similar) nee
 - **Activity:** see when each trusted site last read your clipboard (time and count only, never what was copied).
 - **Import and export:** move your trusted-site list between computers or share it with your team.
 - **Searchable lists** in the popup and on the settings page, built for long lists.
-- **Safeguards:** a risk warning before you trust your first site, and a Yes/No check before any site is trusted.
-- **Pause all sites:** turn everything off at once without losing your list.
+- **Safeguards:** a risk warning before you trust your first site, and a confirmation before any site is trusted.
+- **Undo:** removing sites and clearing activity happen right away, with an Undo button (or Ctrl+Z).
+- **Pause All Sites:** turn everything off at once without losing your list.
 - **"ON" badge** on the toolbar icon when the current site has access.
 - **Enterprise policy support:** IT can pre-trust sites and lock settings with `policies.json` (see below).
 
@@ -56,14 +57,14 @@ Web remote tools (Datto Web Remote, Guacamole, web RDP gateways and similar) nee
 |---|---|---|
 | `trustedSites` | none | Always trusted, shown as **Managed**, can't be removed by users. Wildcards work. |
 | `allowUserSites` | `true` | `false` = users can only use managed sites. |
-| `allowPause` | `true` | `false` = hides "Pause all sites". |
+| `allowPause` | `true` | `false` = hides pausing. |
 
 Where `policies.json` goes:
 - **Windows:** `C:\Program Files\Mozilla Firefox\distribution\policies.json`
 - **macOS:** `/Applications/Firefox.app/Contents/Resources/distribution/policies.json`
 - **Linux:** `/etc/firefox/policies/policies.json`
 
-Restart Firefox afterward, and check `about:policies` to confirm it loaded. Full details are in [docs/amo-listing-and-publishing.md](docs/amo-listing-and-publishing.md).
+Restart Firefox afterward, and check `about:policies` to confirm it loaded.
 
 ## Build
 
@@ -85,4 +86,4 @@ A site you trust can silently read whatever you copy, including passwords and on
 
 [GNU Affero General Public License v3.0](LICENSE)
 
-The icon is from the [elementary OS icons project](https://github.com/elementary/icons), licensed under the [GNU General Public License v3.0](https://github.com/elementary/icons/blob/master/COPYING). The icon files keep that license. The rest of this project is AGPL-3.0, and section 13 of both licenses allows combining the two.
+The interface follows the [elementary OS Human Interface Guidelines](https://docs.elementary.io/hig). The add-on icon and the interface icons in `extension/icons/ui/` are from the [elementary OS icons project](https://github.com/elementary/icons), licensed under the [GNU General Public License v3.0](https://github.com/elementary/icons/blob/master/COPYING) (a copy is in `extension/icons/COPYING-elementary`). The icon files keep that license. The rest of this project is AGPL-3.0, and section 13 of both licenses allows combining the two.

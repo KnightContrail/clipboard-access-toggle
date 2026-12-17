@@ -9,88 +9,91 @@
   <main id="mainView">
     <header>
       <img src="icons/icon-32.png" alt="" width="24" height="24">
-      <strong>Clipboard Access settings</strong>
+      Clipboard Access
     </header>
 
-    <p id="policyNote" class="note" hidden></p>
+    <div id="policyBar" class="infobar info" hidden>
+      <span class="sym i-managed"></span>
+      <span id="policyNote" class="text"></span>
+    </div>
 
-    <h2>Trusted sites</h2>
-    <p class="sub">These sites can read your clipboard without Firefox's paste prompt. Use <b>*.example.com</b> to trust a domain and all its subdomains. Reload a site's page after changing it here.</p>
+    <h2>Trusted Sites</h2>
+    <p class="sub">These sites can read your clipboard without Firefox’s paste prompt. Use *.example.com to trust a domain and all its subdomains. Reload a site after changing it here.</p>
 
     <form id="addForm" class="addrow">
-      <input type="text" id="addInput" placeholder="remote.example.com or *.example.com" autocomplete="off">
-      <button type="submit" class="primary">Add</button>
+      <input type="text" id="addInput" placeholder="remote.example.com or *.example.com" autocomplete="off" aria-label="Site to trust">
+      <button type="submit" class="suggested">Add…</button>
     </form>
     <p id="addError" class="error" hidden></p>
 
     <div class="toolbar">
-      <input type="search" id="filter" placeholder="Search trusted sites">
+      <input type="search" id="filter" placeholder="Search Sites">
       <span id="count" class="sub"></span>
     </div>
     <div id="list"></div>
-    <div class="buttons left">
-      <button id="importBtn">Import list…</button>
-      <button id="exportBtn">Export list</button>
-      <button id="removeAll">Remove all my sites</button>
+    <div class="buttons start">
+      <button id="importBtn"><span class="sym i-import"></span>Import…</button>
+      <button id="exportBtn"><span class="sym i-export"></span>Export</button>
+      <button id="removeAll"><span class="sym i-delete"></span>Remove All</button>
       <input type="file" id="importFile" accept=".json,.txt,application/json,text/plain" hidden>
     </div>
     <p id="importError" class="error" hidden></p>
 
-    <h2>Activity</h2>
-    <p class="sub">Shows when each trusted site last read your clipboard. Only the time and count are kept, never what was copied. Nothing is recorded in private windows, and it all stays on this computer.</p>
-    <div class="buttons left">
-      <button id="clearActivity">Clear activity</button>
-    </div>
-
-    <section id="pauseSection">
-      <h2>Pause</h2>
+    <section id="accessSection">
+      <h2>Access</h2>
       <div class="row">
-        <span>Pause all sites<br><span class="sub">No site can read the clipboard while paused. Your list is kept.</span></span>
-        <label class="switch"><input type="checkbox" id="paused"><span class="slider pause"></span></label>
+        <label for="enabled">Clipboard access for trusted sites<br><span class="sub">Turn off to pause every site. Your list is kept.</span></label>
+        <label class="switch"><input type="checkbox" id="enabled"><span class="slider"></span></label>
       </div>
     </section>
 
-    <h2>Privacy and permissions</h2>
+    <h2>Activity</h2>
+    <p class="sub">When each trusted site last read your clipboard. Only the time and count are kept, never what was copied. Nothing is recorded in private windows, and it all stays on this computer.</p>
+    <div class="buttons start">
+      <button id="clearActivity"><span class="sym i-clear"></span>Clear Activity</button>
+    </div>
+
+    <h2>Privacy and Permissions</h2>
     <p>This add-on <b>collects no data and sends nothing anywhere</b>. It has no servers and makes no network requests. Your trusted-site list and activity stay in Firefox on this computer, and your clipboard goes straight from Firefox to the trusted page that asked for it.</p>
-    <p class="sub">Firefox describes permissions in broad terms. Here's what each one is used for:</p>
+    <p class="sub">Firefox describes permissions in broad terms. Here’s what each one is used for:</p>
     <ul class="perms">
-      <li><b>Access your data for all websites:</b> lets the add-on be ready on any site you might trust, and see which site you're on for the popup and the "ON" badge. On sites you haven't trusted, it does nothing.</li>
-      <li><b>Get data from the clipboard:</b> lets trusted sites read what you copy. That's the add-on's only job.</li>
+      <li><b>Access your data for all websites:</b> lets the add-on be ready on any site you might trust, and see which site you’re on for the popup and the “ON” badge. On sites you haven’t trusted, it does nothing.</li>
+      <li><b>Get data from the clipboard:</b> lets trusted sites read what you copy. That’s the add-on’s only job.</li>
     </ul>
   </main>
 
   <section id="siteDialog" class="dialog" hidden>
-    <div id="risk">
-      <h3 class="warn">Before you trust a site</h3>
-      <p>Trusted sites can <b>read whatever is on your clipboard</b> whenever they ask, without Firefox showing its paste prompt.</p>
-      <ul>
-        <li>Your clipboard often holds passwords, one-time codes, personal details and work data.</li>
-        <li>A trusted site can read it silently, any time it is open, and send it anywhere.</li>
-        <li>If a trusted site is hacked or shows untrusted content, that content may be able to read it too.</li>
-      </ul>
-      <p><b>Privacy:</b> this extension itself collects nothing and sends nothing. Your settings stay in Firefox on this computer.</p>
+    <div class="msg">
+      <img src="icons/ui/dialog-warning-48.svg" alt="" width="48" height="48">
+      <div>
+        <p class="primary" id="dlgTitle">Trust this site?</p>
+        <div id="risk">
+          <p>Trusted sites can read whatever is on your clipboard whenever they ask, without Firefox’s paste prompt.</p>
+          <ul>
+            <li>Your clipboard often holds passwords, one-time codes, personal details and work data.</li>
+            <li>A trusted site can read it silently while it’s open, and send it anywhere.</li>
+            <li>If a trusted site is hacked or shows untrusted content, that content may be able to read it too.</li>
+          </ul>
+          <p>This add-on itself collects nothing and sends nothing.</p>
+        </div>
+        <p id="dlgText"></p>
+        <ul id="dlgList" class="preview" hidden></ul>
+      </div>
     </div>
-
-    <h3 id="dlgTitle">Trust this site?</h3>
-    <p id="dlgText"></p>
-    <ul id="dlgList" class="preview" hidden></ul>
-    <p class="sub">Only trust sites you control or fully trust. You can remove them at any time.</p>
     <div class="buttons">
-      <button id="siteNo">No</button>
-      <button id="siteYes" class="primary">Yes, trust</button>
+      <button id="siteNo">Cancel</button>
+      <button id="siteYes" class="suggested">Trust Site</button>
     </div>
   </section>
 
-  <section id="clearDialog" class="dialog" hidden>
-    <h3>Remove all your trusted sites?</h3>
-    <p>This removes <b id="clearCount"></b> sites you added. They will get Firefox's normal paste prompt again. Sites set by your organization stay.</p>
-    <div class="buttons">
-      <button id="clearNo">No</button>
-      <button id="clearYes" class="primary">Yes, remove all</button>
-    </div>
-  </section>
+  <div id="toast" class="toast" role="status" hidden>
+    <span id="toastText" class="text"></span>
+    <button id="toastUndo">Undo</button>
+    <button id="toastClose" class="tool" title="Dismiss" aria-label="Dismiss"><span class="sym i-close"></span></button>
+  </div>
 
   <script src="sites.js"></script>
+  <script src="toast.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

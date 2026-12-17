@@ -36,13 +36,21 @@ const Sites = {
     return entries.find(e => e.pattern === host) || entries.find(e => Sites.matches(host, e.pattern)) || null;
   },
 
+  // Adds sites and returns a function that undoes it.
   async add(patterns) {
     const { sites } = await Sites.get();
-    await browser.storage.local.set({ riskAccepted: true, sites: [...new Set([...sites, ...[].concat(patterns)])] });
+    const added = [].concat(patterns).filter(p => !sites.includes(p));
+    await browser.storage.local.set({ riskAccepted: true, sites: [...sites, ...added] });
+    return async () => {
+      const cur = (await Sites.get()).sites;
+      await browser.storage.local.set({ sites: cur.filter(p => !added.includes(p)) });
+    };
   },
+  // Removes a site and returns a function that undoes it.
   async remove(pattern) {
     const { sites } = await Sites.get();
     await browser.storage.local.set({ sites: sites.filter(s => s !== pattern) });
+    return async () => Sites.add(pattern);
   },
 
   // Accepts "example.com", "https://example.com/path", "*.example.com". Returns "" if invalid.
@@ -91,7 +99,7 @@ const Sites = {
   },
 
   activityText({ last, count }) {
-    return last ? `Last read ${Sites.ago(last)} · ${count} read${count === 1 ? "" : "s"}` : "No reads yet";
+    return last ? `Last read ${Sites.ago(last)} · ${count} read${count === 1 ? "" : "s"}` : "Not read yet";
   },
 
   // Filterable list. opts: { filter, activity, onRemove, showActivity }
@@ -104,7 +112,7 @@ const Sites = {
     if (!shown.length) {
       const p = document.createElement("p");
       p.className = "sub empty";
-      p.textContent = entries.length ? "No sites match." : "No trusted sites yet.";
+      p.textContent = entries.length ? "No sites match your search" : "No trusted sites yet";
       container.appendChild(p);
       return;
     }
@@ -134,7 +142,12 @@ const Sites = {
       li.appendChild(info);
       if (!e.managed && opts.onRemove) {
         const rm = document.createElement("button");
-        rm.textContent = "Remove";
+        rm.className = "tool";
+        rm.title = `Remove ${e.pattern}`;
+        rm.setAttribute("aria-label", `Remove ${e.pattern}`);
+        const icon = document.createElement("span");
+        icon.className = "sym i-delete";
+        rm.appendChild(icon);
         rm.addEventListener("click", () => opts.onRemove(e.pattern));
         li.appendChild(rm);
       }

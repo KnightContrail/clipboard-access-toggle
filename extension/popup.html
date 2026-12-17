@@ -7,55 +7,68 @@
 <body>
   <header>
     <img src="icons/icon-32.png" alt="" width="24" height="24">
-    <strong>Clipboard Access</strong>
+    Clipboard Access
   </header>
 
   <main id="mainView">
+    <div id="pausedBar" class="infobar warning" hidden>
+      <span class="sym i-paused"></span>
+      <span class="text">All sites are paused</span>
+      <button id="resumeBtn"><span class="sym i-play"></span>Resume</button>
+    </div>
+
     <div class="row">
-      <span>Trust this site<br><span id="host" class="sub break"></span></span>
+      <label for="site">Clipboard access<br><span id="host" class="sub break"></span></label>
       <label class="switch"><input type="checkbox" id="site"><span class="slider"></span></label>
     </div>
-    <p id="status" class="sub"></p>
-    <p id="activity" class="sub"></p>
+    <p class="status sub" id="statusRow" hidden><span id="statusIcon" class="sym"></span><span id="status"></span></p>
+    <p class="status sub" id="activityRow" hidden><span class="sym i-recent"></span><span id="activity"></span></p>
 
     <details id="trusted">
-      <summary>Trusted sites (<span id="count">0</span>)</summary>
-      <input type="search" id="filter" placeholder="Search trusted sites">
+      <summary>Trusted Sites (<span id="count">0</span>)</summary>
+      <input type="search" id="filter" placeholder="Search Sites">
       <div id="list" class="scroll"></div>
     </details>
 
-    <div class="row footer" id="pauseRow">
-      <span>Pause all sites</span>
-      <label class="switch"><input type="checkbox" id="paused"><span class="slider pause"></span></label>
+    <div class="footer">
+      <button id="pauseBtn"><span class="sym i-pause"></span>Pause All Sites</button>
+      <button id="openSettings"><span class="sym i-settings"></span>Settings…</button>
     </div>
-    <a href="#" id="openSettings" class="link">Settings, import and export</a>
   </main>
 
   <section id="siteDialog" class="dialog" hidden>
-    <div id="risk">
-      <h3 class="warn">Before you trust a site</h3>
-      <p>Trusted sites can <b>read whatever is on your clipboard</b> whenever they ask, without Firefox showing its paste prompt.</p>
-      <ul>
-        <li>Your clipboard often holds passwords, one-time codes, personal details and work data.</li>
-        <li>A trusted site can read it silently, any time it is open, and send it anywhere.</li>
-        <li>If a trusted site is hacked or shows untrusted content, that content may be able to read it too.</li>
-      </ul>
-      <p><b>Privacy:</b> this extension itself collects nothing and sends nothing. Your settings stay in Firefox on this computer.</p>
+    <div class="msg">
+      <img src="icons/ui/dialog-warning-48.svg" alt="" width="48" height="48">
+      <div>
+        <p class="primary">Trust this site?</p>
+        <div id="risk">
+          <p>Trusted sites can read whatever is on your clipboard whenever they ask, without Firefox’s paste prompt.</p>
+          <ul>
+            <li>Your clipboard often holds passwords, one-time codes, personal details and work data.</li>
+            <li>A trusted site can read it silently while it’s open, and send it anywhere.</li>
+            <li>If a trusted site is hacked or shows untrusted content, that content may be able to read it too.</li>
+          </ul>
+          <p>This add-on itself collects nothing and sends nothing.</p>
+        </div>
+        <p id="riskShort">It will be able to read anything you copy without asking. You can remove it at any time.</p>
+        <label class="choice"><input type="radio" name="scope" value="host" checked><span>Only <b id="scopeHost" class="break"></b></span></label>
+        <label class="choice" id="scopeWildRow"><input type="radio" name="scope" value="wild"><span><b id="scopeWild" class="break"></b><br><span class="sub">This site and every site under it</span></span></label>
+      </div>
     </div>
-
-    <h3>Trust this site?</h3>
-    <div id="scope">
-      <label class="choice"><input type="radio" name="scope" value="host" checked> Only <b id="scopeHost" class="break"></b></label>
-      <label class="choice" id="scopeWildRow"><input type="radio" name="scope" value="wild"> <b id="scopeWild" class="break"></b><br><span class="sub">This site and every other site under it</span></label>
-    </div>
-    <p class="sub">Only trust sites you control or fully trust, such as your remote desktop. You can remove it at any time.</p>
     <div class="buttons">
-      <button id="siteNo">No</button>
-      <button id="siteYes" class="primary">Yes, trust it</button>
+      <button id="siteNo">Cancel</button>
+      <button id="siteYes" class="suggested">Trust Site</button>
     </div>
   </section>
 
+  <div id="toast" class="toast" role="status" hidden>
+    <span id="toastText" class="text"></span>
+    <button id="toastUndo">Undo</button>
+    <button id="toastClose" class="tool" title="Dismiss" aria-label="Dismiss"><span class="sym i-close"></span></button>
+  </div>
+
   <script src="sites.js"></script>
+  <script src="toast.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
