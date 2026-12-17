@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="popup.css">
+<script src="theme.js"></script>
 </head>
 <body>
   <header>
@@ -26,7 +27,7 @@
 
     <details id="trusted">
       <summary>Trusted Sites (<span id="count">0</span>)</summary>
-      <input type="search" id="filter" placeholder="Search Sites">
+      <div class="search" id="filterWrap"><span class="sym i-find"></span><input type="search" id="filter" placeholder="Search Sites" aria-label="Search sites"></div>
       <div id="list" class="scroll"></div>
     </details>
 

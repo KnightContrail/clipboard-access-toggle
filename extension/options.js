@@ -156,6 +156,20 @@ $("clearActivity").addEventListener("click", async () => {
   });
 });
 
+// Appearance
+async function renderTheme() {
+  const { theme = "auto" } = await browser.storage.local.get("theme");
+  const r = document.querySelector(`input[name=theme][value="${theme}"]`) || document.querySelector('input[name=theme][value="auto"]');
+  r.checked = true;
+}
+document.querySelectorAll("input[name=theme]").forEach(r =>
+  r.addEventListener("change", () => {
+    if (r.value === "auto") delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = r.value;
+    browser.storage.local.set({ theme: r.value });
+  }));
+renderTheme();
+
 enabledEl.addEventListener("change", () => browser.storage.local.set({ paused: !enabledEl.checked }));
 filterEl.addEventListener("input", render);
 browser.storage.onChanged.addListener(render);

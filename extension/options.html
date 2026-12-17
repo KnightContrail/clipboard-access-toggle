@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <link rel="stylesheet" href="popup.css">
+<script src="theme.js"></script>
 <link rel="stylesheet" href="options.css">
 </head>
 <body>
@@ -27,7 +28,7 @@
     <p id="addError" class="error" hidden></p>
 
     <div class="toolbar">
-      <input type="search" id="filter" placeholder="Search Sites">
+      <div class="search" id="filterWrap"><span class="sym i-find"></span><input type="search" id="filter" placeholder="Search Sites" aria-label="Search sites"></div>
       <span id="count" class="sub"></span>
     </div>
     <div id="list"></div>
@@ -46,6 +47,16 @@
         <label class="switch"><input type="checkbox" id="enabled"><span class="slider"></span></label>
       </div>
     </section>
+
+    <h2>Appearance</h2>
+    <div class="row">
+      <span>Style<br><span class="sub">Match Firefox follows Firefox’s light or dark theme.</span></span>
+      <div class="segmented" role="radiogroup" aria-label="Style">
+        <label><input type="radio" name="theme" value="auto"><span>Match Firefox</span></label>
+        <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+        <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+      </div>
+    </div>
 
     <h2>Activity</h2>
     <p class="sub">When each trusted site last read your clipboard. Only the time and count are kept, never what was copied. Nothing is recorded in private windows, and it all stays on this computer.</p>

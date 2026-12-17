@@ -15,6 +15,7 @@ Web remote tools (Datto Web Remote, Guacamole, web RDP gateways and similar) nee
 - **Undo:** removing sites and clearing activity happen right away, with an Undo button (or Ctrl+Z).
 - **Pause All Sites:** turn everything off at once without losing your list.
 - **"ON" badge** on the toolbar icon when the current site has access.
+- **Light and dark:** follows Firefox’s light or dark theme, or pick Light or Dark in Settings.
 - **Enterprise policy support:** IT can pre-trust sites and lock settings with `policies.json` (see below).
 
 ## Privacy

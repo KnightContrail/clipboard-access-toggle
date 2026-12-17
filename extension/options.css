@@ -2,7 +2,8 @@ body { width: auto; max-width: 640px; padding: 16px 12px 72px; }
 .addrow { display: flex; gap: 6px; align-items: center; margin: 12px 0 6px; }
 .addrow button { flex: none; }
 .toolbar { display: flex; gap: 12px; align-items: center; margin: 12px 0 6px; }
-.toolbar span { flex: none; }
+.toolbar > span { flex: none; }
+.toolbar .search { flex: 1; }
 #list { max-height: 360px; overflow-y: auto; border: 1px solid var(--line); border-radius: 4px; padding: 0 10px; }
 .perms { padding-left: 18px; margin: 6px 0; }
 .perms li { margin: 4px 0; }

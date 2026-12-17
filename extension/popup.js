@@ -34,7 +34,7 @@ async function render() {
   $("activityRow").hidden = !match;
 
   $("count").textContent = entries.length;
-  filterEl.hidden = entries.length <= 5;
+  $("filterWrap").hidden = entries.length <= 5;
   Sites.renderList($("list"), entries, {
     filter: filterEl.value,
     onRemove: async p => {
